@@ -1,0 +1,266 @@
+{
+  "rounds": [
+    {
+      "check": "static dangerous API and code smell scan",
+      "evidence": {
+        "files_scanned": 10,
+        "source_bytes": 61106
+      },
+      "findings": [
+        {
+          "detail": "PEP 604 union in annotation; replace with Optional for 3.9 clarity",
+          "id": "R1-pipe-union"
+        },
+        {
+          "detail": "dead if-False comprehension in cli",
+          "id": "R1-dead-code"
+        },
+        {
+          "detail": "verify reads certificates with the 64 KiB snippet cap",
+          "id": "R1-cert-cap"
+        },
+        {
+          "detail": "canonical JSON emits raw non-ASCII bytes",
+          "id": "R1-json-escape"
+        },
+        {
+          "detail": "introspection uses shared /tmp as cwd",
+          "id": "R1-public-cwd"
+        },
+        {
+          "detail": "discovery env pins TMPDIR to shared /tmp",
+          "id": "R1-public-tmpdir"
+        },
+        {
+          "detail": "preexec_fn needs a thread guard",
+          "id": "R1-preexec"
+        },
+        {
+          "detail": "cli reaches into parser private constant",
+          "id": "R1-private-reach"
+        },
+        {
+          "detail": "no single-thread guard before preexec_fn",
+          "id": "R1-thread-guard"
+        },
+        {
+          "detail": "no dedicated bounded certificate reader",
+          "id": "R1-cert-reader"
+        }
+      ],
+      "round": 1
+    },
+    {
+      "check": "100000-input parser fuzz plus control-character probes",
+      "evidence": {
+        "elapsed_ms": 1257,
+        "fuzz_inputs": 100000,
+        "uncaught_exceptions": 0
+      },
+      "findings": [
+        {
+          "detail": "'echo a\\x00b' accepted a C0 control",
+          "id": "R2-control-accepted"
+        },
+        {
+          "detail": "'echo a\\x1bb' accepted a C0 control",
+          "id": "R2-control-accepted"
+        },
+        {
+          "detail": "'echo a\\x7fb' accepted a C0 control",
+          "id": "R2-control-accepted"
+        }
+      ],
+      "round": 2
+    },
+    {
+      "check": "introspection limits, private cwd, env scrub, process group",
+      "evidence": {
+        "fake_binary_calls": 2,
+        "probe_source_bytes": 14871
+      },
+      "findings": [
+        {
+          "detail": "introspection cwd is shared /tmp",
+          "id": "R3-shared-cwd"
+        },
+        {
+          "detail": "no private 0700 cwd per probe",
+          "id": "R3-private-cwd"
+        },
+        {
+          "detail": "TMPDIR points at shared /tmp",
+          "id": "R3-shared-tmpdir"
+        },
+        {
+          "detail": "preexec_fn runs without a thread guard",
+          "id": "R3-thread-guard"
+        },
+        {
+          "detail": "private cwd is not removed after the call",
+          "id": "R3-cwd-cleanup"
+        },
+        {
+          "detail": "no new session for the child",
+          "id": "R3-process-group"
+        }
+      ],
+      "round": 3
+    },
+    {
+      "check": "Unicode copy-paste forensics and safe certificate encoding",
+      "evidence": {
+        "greek_findings": 1
+      },
+      "findings": [
+        {
+          "detail": "GC006 flags ordinary Unicode text in an argument",
+          "id": "R4-unicode-scope"
+        },
+        {
+          "detail": "canonical JSON writes a raw bidi override",
+          "id": "R4-raw-bidi"
+        },
+        {
+          "detail": "certificate accepts a C0 control inside snippet raw",
+          "id": "R4-cert-control"
+        }
+      ],
+      "round": 4
+    },
+    {
+      "check": "terminal, JSON, SARIF output plus prose quality",
+      "evidence": {
+        "docs_checked": 6,
+        "sarif_results": 0
+      },
+      "findings": [
+        {
+          "detail": "a clean text report hides unverifiable commands",
+          "id": "R5-clean-text"
+        },
+        {
+          "detail": "SARIF drops the certificate verdict",
+          "id": "R5-sarif-verdict"
+        }
+      ],
+      "round": 5
+    },
+    {
+      "check": "certificate schema, tamper resistance, coverage diff, reader cap",
+      "evidence": {
+        "big_cert_bytes": 93636,
+        "tamper_cases": 7
+      },
+      "findings": [
+        {
+          "detail": "certificate validation accepted host-bloat",
+          "id": "R6-host-bloat"
+        },
+        {
+          "detail": "certificate validation accepted tool-extra",
+          "id": "R6-tool-extra"
+        },
+        {
+          "detail": "certificate validation accepted cap-extra",
+          "id": "R6-cap-extra"
+        },
+        {
+          "detail": "certificate validation accepted coverage-float",
+          "id": "R6-coverage-float"
+        },
+        {
+          "detail": "certificate validation accepted findings-junk",
+          "id": "R6-findings-junk"
+        },
+        {
+          "detail": "certificate validation accepted command-line-string",
+          "id": "R6-command-line-string"
+        },
+        {
+          "detail": "cross-host comparison ignores coverage changes",
+          "id": "R6-coverage-compare"
+        },
+        {
+          "detail": "verify rejects a valid 100 KiB certificate with the 64 KiB snippet cap",
+          "id": "R6-cert-cap"
+        }
+      ],
+      "round": 6
+    },
+    {
+      "check": "CLI contract, exit codes, output routing, entry point",
+      "evidence": {
+        "subcommands_tested": 5,
+        "usage_exit": 2
+      },
+      "findings": [
+        {
+          "detail": "cli uses a parser private constant",
+          "id": "R7-private-reach"
+        },
+        {
+          "detail": "cli contains dead comprehension",
+          "id": "R7-dead-code"
+        },
+        {
+          "detail": "doctor ignores --output",
+          "id": "R7-doctor-output"
+        },
+        {
+          "detail": "rules ignores --output",
+          "id": "R7-rules-output"
+        }
+      ],
+      "round": 7
+    },
+    {
+      "check": "hostile corpus, SARIF parsing, linear complexity, offline construction",
+      "evidence": {
+        "corpus_bytes": 235,
+        "disclaimer_present": false,
+        "formats": 3,
+        "help_flag_ms": 31,
+        "parse_ms": 3
+      },
+      "findings": [
+        {
+          "detail": "500 findings truncate the safety disclaimer out of text output",
+          "id": "R8-disclaimer"
+        }
+      ],
+      "round": 8
+    },
+    {
+      "check": "deletion test, pipeline seam, behavior preservation",
+      "evidence": {
+        "baseline_exit": 1,
+        "baseline_output": "baseline missing: run baseline first"
+      },
+      "findings": [
+        {
+          "detail": "architecture review report is missing",
+          "id": "R9-html"
+        },
+        {
+          "detail": "version.py is a shallow module; deletion test says merge it",
+          "id": "R9-shallow"
+        },
+        {
+          "detail": "pipeline module is missing; check/certify/verify duplicate the chain",
+          "id": "R9-pipeline"
+        },
+        {
+          "detail": "GLOSSARY.md lacks the Pipeline term",
+          "id": "R9-glossary"
+        },
+        {
+          "detail": "contract baseline differs: baseline missing: run baseline first",
+          "id": "R9-baseline"
+        }
+      ],
+      "round": 9
+    }
+  ],
+  "schema": "groundcheck-review/v1"
+}

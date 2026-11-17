@@ -1,0 +1,176 @@
+{
+  "records": [
+    {
+      "argv": [
+        "--version"
+      ],
+      "exit_code": 0,
+      "id": "version",
+      "stderr_len": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_len": 18,
+      "stdout_sha256": "b1df580dcf4021d52c3a5540aa00ccd463933011d007a21c07b78d958922d159"
+    },
+    {
+      "argv": [
+        "rules",
+        "--format",
+        "json",
+        "-o",
+        "-"
+      ],
+      "exit_code": 0,
+      "id": "rules-json",
+      "stderr_len": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_len": 3513,
+      "stdout_sha256": "c4b4ca9e044de4cfa65f68a660422dfe83b865c88f8829a10debaf7ce0e3ef2b"
+    },
+    {
+      "argv": [
+        "doctor",
+        "--format",
+        "json",
+        "-o",
+        "-"
+      ],
+      "exit_code": 0,
+      "id": "doctor-json",
+      "stderr_len": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_len": 546,
+      "stdout_sha256": "57766f4e6104d317cabd7f78f75bc4bd710d6d567a4da16a38ab4b81d9fee5e4"
+    },
+    {
+      "argv": [
+        "check",
+        "-",
+        "--no-probe",
+        "--format",
+        "text"
+      ],
+      "exit_code": 1,
+      "id": "check-text",
+      "stderr_len": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_len": 1515,
+      "stdout_sha256": "252ec33c623b660debf93869e06d69ca6ab52b4addc094dffebdfcdde8ce4dbe"
+    },
+    {
+      "argv": [
+        "check",
+        "-",
+        "--no-probe",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "id": "check-json",
+      "stderr_len": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_len": 2950,
+      "stdout_sha256": "ed95cd007dcba0b43342a796371d2f91e7bc98a75bc3aafa21503b1e3599a7c2"
+    },
+    {
+      "argv": [
+        "check",
+        "-",
+        "--no-probe",
+        "--format",
+        "sarif"
+      ],
+      "exit_code": 1,
+      "id": "check-sarif",
+      "stderr_len": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_len": 15370,
+      "stdout_sha256": "fbc3856f0fd1682f7b466113dd321ae5ebf969f8be9333622ac6f791c68d7e21"
+    },
+    {
+      "argv": [
+        "certify",
+        "-",
+        "--no-probe",
+        "-o",
+        "-"
+      ],
+      "exit_code": 1,
+      "id": "certify-stdout",
+      "stderr_len": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_len": 5756,
+      "stdout_sha256": "c0e5da4c98a4daf17298cdadc8febf8900d6db5999f483155b335fbcf5efc1f4"
+    },
+    {
+      "argv": [
+        "verify",
+        "tests/fixtures/demo.cert.json",
+        "--no-probe",
+        "--format",
+        "text"
+      ],
+      "exit_code": 0,
+      "id": "verify-text",
+      "stderr_len": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_len": 358,
+      "stdout_sha256": "3042c50737f12faf030cdc8272c95371b79796022a2ea80201ce1b76b3f5eefb"
+    },
+    {
+      "argv": [
+        "verify",
+        "tests/fixtures/demo.cert.json",
+        "--no-probe",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "id": "verify-json",
+      "stderr_len": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_len": 693,
+      "stdout_sha256": "f1f9af4ea842398f7b353b4643ff0acc3768a2f9f0461b0d4b0f9c88bc11d3ca"
+    },
+    {
+      "argv": [
+        "verify",
+        "tests/fixtures/demo.cert.json",
+        "--no-probe",
+        "--format",
+        "sarif"
+      ],
+      "exit_code": 0,
+      "id": "verify-sarif",
+      "stderr_len": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_len": 8061,
+      "stdout_sha256": "1d42644ef3e44ddc6f0d138cb9f18ef284a7833c126fec9b3f9f973d73a79458"
+    },
+    {
+      "argv": [
+        "verify",
+        "tests/fixtures/bad.cert.json",
+        "--format",
+        "json"
+      ],
+      "exit_code": 3,
+      "id": "bad-cert",
+      "stderr_len": 110,
+      "stderr_sha256": "f57f322bbb454a16ca46b096bbbb84e98bf7bde68f4ae33160dbf9d4e69fa3ac",
+      "stdout_len": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "frobnicate"
+      ],
+      "exit_code": 2,
+      "id": "usage-error",
+      "stderr_len": 205,
+      "stderr_sha256": "f41cd732ea0a1e45f79506fc0809c914f41068b639978bb1a9d47b46ad05ac7e",
+      "stdout_len": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "schema": "groundcheck-contract-baseline/v1"
+}

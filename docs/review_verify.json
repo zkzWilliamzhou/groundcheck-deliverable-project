@@ -1,0 +1,89 @@
+{
+  "rounds": [
+    {
+      "check": "static dangerous API and code smell scan",
+      "evidence": {
+        "files_scanned": 10,
+        "source_bytes": 73872
+      },
+      "findings": [],
+      "round": 1
+    },
+    {
+      "check": "100000-input parser fuzz plus control-character probes",
+      "evidence": {
+        "elapsed_ms": 1192,
+        "fuzz_inputs": 100000,
+        "uncaught_exceptions": 0
+      },
+      "findings": [],
+      "round": 2
+    },
+    {
+      "check": "introspection limits, private cwd, env scrub, process group",
+      "evidence": {
+        "fake_binary_calls": 2,
+        "probe_source_bytes": 15853
+      },
+      "findings": [],
+      "round": 3
+    },
+    {
+      "check": "Unicode copy-paste forensics and safe certificate encoding",
+      "evidence": {
+        "greek_findings": 1
+      },
+      "findings": [],
+      "round": 4
+    },
+    {
+      "check": "terminal, JSON, SARIF output plus prose quality",
+      "evidence": {
+        "docs_checked": 6,
+        "sarif_results": 1
+      },
+      "findings": [],
+      "round": 5
+    },
+    {
+      "check": "certificate schema, tamper resistance, coverage diff, reader cap",
+      "evidence": {
+        "big_cert_bytes": 93636,
+        "tamper_cases": 7
+      },
+      "findings": [],
+      "round": 6
+    },
+    {
+      "check": "CLI contract, exit codes, output routing, entry point",
+      "evidence": {
+        "subcommands_tested": 5,
+        "usage_exit": 2
+      },
+      "findings": [],
+      "round": 7
+    },
+    {
+      "check": "hostile corpus, SARIF parsing, linear complexity, offline construction",
+      "evidence": {
+        "corpus_bytes": 235,
+        "disclaimer_present": true,
+        "formats": 3,
+        "help_flag_ms": 34,
+        "parse_ms": 8
+      },
+      "findings": [],
+      "round": 8
+    },
+    {
+      "check": "deletion test, pipeline seam, behavior preservation",
+      "evidence": {
+        "baseline_exit": 0,
+        "baseline_output": "contract unchanged: 12 records match"
+      },
+      "findings": [],
+      "round": 9
+    }
+  ],
+  "schema": "groundcheck-review/v1"
+}

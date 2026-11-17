@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use groundcheck, cite it.
+title: groundcheck
+version: 0.1.0
+type: software
+authors:
+  - family-names: Contributors
+    given-names: groundcheck
+license: MIT
+repository-code: https://github.com/groundcheck/groundcheck
+abstract: Local grounding evidence for shell snippets without executing them.

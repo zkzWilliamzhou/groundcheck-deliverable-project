@@ -1,0 +1,15 @@
+echo hello
+git commit --amend
+git status --short
+rm -rf /tmp/x
+curl --http3 https://example.com
+echo $(id)
+ls; id
+cat <(id)
+“echo” hello
+echo a‑b
+git status -- --upload-pack=id
+python3 -c 'import os'
+sudo id
+echo $HOME
+cat <<EOF
